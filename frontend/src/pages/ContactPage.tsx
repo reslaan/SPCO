@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react'
 import { useLang } from '@/hooks/useLang'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Button } from '@/components/ui'
 
 type FormState = 'idle' | 'sending' | 'sent'
@@ -12,6 +13,7 @@ export function ContactPage() {
   const [lang] = useLang()
   const isAr = lang === 'ar'
   const [formState, setFormState] = useState<FormState>('idle')
+  useDocumentTitle(isAr ? 'اتصل بنا' : 'Contact', isAr)
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -113,7 +115,7 @@ export function ContactPage() {
             <div className="lg:col-span-3">
               <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
                 {formState === 'sent' ? (
-                  <div className="flex flex-col items-center justify-center py-16 text-center">
+                  <div role="status" aria-live="polite" className="flex flex-col items-center justify-center py-16 text-center">
                     <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50">
                       <CheckCircle2 size={32} className="text-emerald-600" />
                     </div>
@@ -211,11 +213,22 @@ export function ContactPage() {
                       size="lg"
                       className="w-full gap-2.5"
                       disabled={formState === 'sending'}
+                      aria-busy={formState === 'sending'}
                     >
-                      {formState === 'sending'
-                        ? (isAr ? 'جاري الإرسال...' : 'Sending...')
-                        : (isAr ? 'أرسل الطلب' : 'Send Request')}
-                      {formState !== 'sending' && <Send size={16} />}
+                      {formState === 'sending' ? (
+                        <>
+                          <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeOpacity="0.25" strokeWidth="3" />
+                            <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+                          </svg>
+                          {isAr ? 'جاري الإرسال...' : 'Sending...'}
+                        </>
+                      ) : (
+                        <>
+                          {isAr ? 'أرسل الطلب' : 'Send Request'}
+                          <Send size={16} />
+                        </>
+                      )}
                     </Button>
 
                     <p className="text-center text-xs text-gray-400">

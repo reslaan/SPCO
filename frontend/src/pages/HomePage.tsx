@@ -1,7 +1,9 @@
 import { ArrowLeft, ArrowRight, ArrowDown, CheckCircle2 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useLang } from '@/hooks/useLang'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Button } from '@/components/ui'
+import { Reveal } from '@/components/Reveal'
 
 const SOP_STEPS = [
   { num: '01', en: 'Upfront planning',  ar: 'تخطيط مسبق'      },
@@ -23,6 +25,7 @@ export function HomePage() {
   const [lang] = useLang()
   const isAr = lang === 'ar'
   const Arrow = isAr ? ArrowLeft : ArrowRight
+  useDocumentTitle(isAr ? 'الرئيسية' : 'Home', isAr)
 
   return (
     <>
@@ -50,7 +53,7 @@ export function HomePage() {
           </div>
 
           {/* Headline */}
-          <h1 className="mb-6 max-w-4xl text-5xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl xl:text-8xl">
+          <h1 className="mb-6 max-w-4xl text-[2.4rem] font-bold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl">
             {isAr
               ? <><span className="text-white">أسطول نقلٍ منضبط</span><br /><span className="text-amber-400">لضمان استمرارية عملياتك.</span></>
               : <><span className="text-white">A disciplined</span><br /><span className="text-white">transport fleet</span><br /><span className="text-amber-400">for your operations.</span></>}
@@ -118,7 +121,7 @@ export function HomePage() {
           </p>
 
           {/* Pillar cards */}
-          <div className="mb-16 grid gap-4 sm:grid-cols-2">
+          <Reveal className="mb-16 grid gap-4 sm:grid-cols-2">
             {[
               {
                 icon: (
@@ -156,10 +159,10 @@ export function HomePage() {
                 <p className="leading-relaxed text-gray-500 text-[15px]">{isAr ? p.textAr : p.textEn}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
 
           {/* SOP Band */}
-          <div className="rounded-2xl bg-blue-700 px-8 py-10 text-white">
+          <Reveal as="div" delay={100} className="rounded-2xl bg-blue-700 px-8 py-10 text-white">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-300">
               {isAr ? 'الإجراءات التشغيلية القياسية' : 'Standard Operating Procedures'}
             </p>
@@ -176,7 +179,7 @@ export function HomePage() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

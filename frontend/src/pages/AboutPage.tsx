@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Users, Award, TrendingUp } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useLang } from '@/hooks/useLang'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Button } from '@/components/ui'
 
 const PRINCIPLES = [
@@ -48,6 +49,7 @@ export function AboutPage() {
   const [lang] = useLang()
   const isAr = lang === 'ar'
   const Arrow = isAr ? ArrowLeft : ArrowRight
+  useDocumentTitle(isAr ? 'عن الشركة' : 'About', isAr)
 
   return (
     <>

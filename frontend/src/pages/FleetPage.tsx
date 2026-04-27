@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Wrench, Activity } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useLang } from '@/hooks/useLang'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Button } from '@/components/ui'
 
 const FLEET_TYPES = [
@@ -55,6 +56,7 @@ export function FleetPage() {
   const [lang] = useLang()
   const isAr = lang === 'ar'
   const Arrow = isAr ? ArrowLeft : ArrowRight
+  useDocumentTitle(isAr ? 'الأسطول' : 'Fleet', isAr)
 
   return (
     <>

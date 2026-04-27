@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Truck, FileCheck, MapPin, Clock, Shield, BarChart3 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useLang } from '@/hooks/useLang'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { Button } from '@/components/ui'
 
 const SERVICES = [
@@ -83,6 +84,7 @@ export function ServicesPage() {
   const [lang] = useLang()
   const isAr = lang === 'ar'
   const Arrow = isAr ? ArrowLeft : ArrowRight
+  useDocumentTitle(isAr ? 'الخدمات' : 'Services', isAr)
 
   return (
     <>
