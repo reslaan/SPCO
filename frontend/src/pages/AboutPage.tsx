@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, Users, Target, Award, TrendingUp } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, Users, Award, TrendingUp } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useLang } from '@/hooks/useLang'
 import { Button } from '@/components/ui'
