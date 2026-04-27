@@ -52,7 +52,7 @@ export function AboutPage() {
   return (
     <>
       {/* ── HERO ─────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-white py-24 lg:py-32 border-b border-gray-100">
+      <section className="relative overflow-hidden bg-white pb-0 pt-20 lg:pt-28 border-b border-gray-100">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(30,64,175,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(30,64,175,0.03)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_80%_30%,#000_30%,transparent_70%)]" />
         <div className="relative container mx-auto px-6">
           <nav className="mb-8 flex items-center gap-2 text-xs text-gray-400">
@@ -66,17 +66,32 @@ export function AboutPage() {
             {isAr ? 'من نحن' : 'Who We Are'}
           </p>
 
-          <h1 className="mb-6 max-w-3xl text-4xl font-bold leading-tight text-gray-900 sm:text-5xl lg:text-6xl">
+          <h1 className="mb-5 max-w-3xl text-4xl font-bold leading-tight text-gray-900 sm:text-5xl lg:text-6xl">
             {isAr
               ? <><span>نقل صناعي مبني</span><br /><span className="text-blue-700">على الانضباط والثقة.</span></>
               : <><span>Industrial transport</span><br /><span className="text-blue-700">built on discipline and trust.</span></>}
           </h1>
 
-          <p className="max-w-2xl text-lg leading-relaxed text-gray-500">
+          <p className="mb-12 max-w-2xl text-lg leading-relaxed text-gray-500">
             {isAr
               ? 'سبكو للخدمات اللوجستية شركة نقل متخصصة تخدم كبرى الشركات الصناعية في المملكة العربية السعودية — بأسطول منضبط وإجراءات موثقة وتوثيق متكامل.'
               : 'SPCO Logistics is a specialist transport company serving the Kingdom\'s largest industrial companies — with a disciplined fleet, documented procedures, and integrated tracking.'}
           </p>
+
+          {/* Inline stats strip */}
+          <div className="grid grid-cols-2 gap-px rounded-2xl bg-gray-100 overflow-hidden sm:grid-cols-4">
+            {[
+              { value: '500+', labelEn: 'Monthly trips',      labelAr: 'رحلة شهرياً'     },
+              { value: '99%',  labelEn: 'On-time delivery',   labelAr: 'التسليم في الوقت' },
+              { value: '100+', labelEn: 'Fleet units',        labelAr: 'وحدة في الأسطول' },
+              { value: '14+',  labelEn: 'Years in operation', labelAr: 'سنة تشغيل'        },
+            ].map(s => (
+              <div key={s.value} className="bg-white px-8 py-6 text-center">
+                <div className="text-2xl font-bold text-blue-700 sm:text-3xl">{s.value}</div>
+                <div className="mt-1 text-xs text-gray-400">{isAr ? s.labelAr : s.labelEn}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -7,24 +7,23 @@ type Size = 'sm' | 'md' | 'lg'
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant
   size?: Size
-  asChild?: boolean
 }
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    'bg-amber-500 text-white hover:bg-amber-600 shadow-sm hover:-translate-y-px active:translate-y-0',
+    'bg-amber-500 text-white shadow-sm hover:bg-amber-600 hover:shadow-md active:scale-[0.97] active:shadow-sm',
   secondary:
-    'bg-blue-700 text-white hover:bg-blue-800 shadow-sm',
+    'bg-blue-700 text-white shadow-sm hover:bg-blue-800 hover:shadow-md active:scale-[0.97]',
   ghost:
-    'bg-transparent text-blue-700 hover:bg-blue-50 border border-gray-300 hover:border-blue-700',
+    'bg-transparent text-gray-600 border border-gray-200 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-900',
   outline:
-    'bg-transparent border border-current text-inherit hover:bg-gray-50',
+    'bg-transparent border border-current hover:bg-gray-50 active:scale-[0.97]',
 }
 
 const sizeClasses: Record<Size, string> = {
-  sm: 'px-4 py-2 text-sm gap-1.5',
-  md: 'px-5 py-2.5 text-sm gap-2',
-  lg: 'px-7 py-3.5 text-base gap-2.5',
+  sm: 'h-8  px-3.5 text-xs  gap-1.5 rounded-md',
+  md: 'h-10 px-5   text-sm  gap-2   rounded-lg',
+  lg: 'h-12 px-7   text-sm  gap-2.5 rounded-lg',
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -32,9 +31,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     <button
       ref={ref}
       className={cn(
-        'inline-flex items-center justify-center rounded-md font-semibold',
-        'transition-all duration-150 ease-out cursor-pointer',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40',
+        'inline-flex items-center justify-center font-semibold',
+        'transition-all duration-150 ease-out cursor-pointer select-none',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-500/50',
         'disabled:opacity-50 disabled:pointer-events-none',
         variantClasses[variant],
         sizeClasses[size],

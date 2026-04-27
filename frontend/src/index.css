@@ -1,10 +1,7 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap');
 
 @theme {
-  --color-blue-700: #1d4ed8;
-  --color-amber-400: #fbbf24;
-  --color-amber-500: #f59e0b;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-arabic: 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
@@ -14,19 +11,38 @@
   to   { transform: translateX(-50%); }
 }
 
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
-
-  [dir="rtl"] body {
-    font-family: var(--font-arabic);
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  [dir="rtl"] body,
+  [dir="rtl"] input,
+  [dir="rtl"] textarea,
+  [dir="rtl"] select,
+  [dir="rtl"] button {
+    font-family: var(--font-arabic);
   }
 
   #root {
@@ -34,4 +50,14 @@
     flex-direction: column;
     min-height: 100svh;
   }
+
+  ::selection {
+    background: rgb(29 78 216 / 0.15);
+    color: #1d4ed8;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgb(0 0 0 / 0.12); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(0 0 0 / 0.2); }
 }
