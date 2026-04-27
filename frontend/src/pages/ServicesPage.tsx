@@ -110,9 +110,107 @@ export function ServicesPage() {
         </div>
       </section>
 
+      {/* ── COVERAGE: LOCAL + INTERNATIONAL ─────────────── */}
+      <section className="bg-white py-24 border-b border-gray-100">
+        <div className="container mx-auto px-6">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            {isAr ? 'التغطية' : 'Coverage'}
+          </p>
+          <h2 className="mb-12 max-w-2xl text-3xl font-bold leading-snug text-gray-900 sm:text-4xl">
+            {isAr ? 'تغطية شاملة داخل المملكة وامتداد إقليمي.' : 'Comprehensive in-Kingdom coverage with regional reach.'}
+          </h2>
+
+          <div className="grid gap-6 sm:grid-cols-2">
+            {[
+              {
+                tag: 'Local Freight',
+                titleEn: 'Local Freight',
+                titleAr: 'النقل المحلي',
+                descEn: 'Comprehensive coverage across all major demand zones in the Kingdom — tailored to industrial and commercial sectors.',
+                descAr: 'نوفر تغطية شاملة ومتكاملة لمعظم مناطق الطلب بما يتناسب مع القطاعات الصناعية والتجارية.',
+                regions: ['Yanbu', 'Riyadh', 'Jeddah', 'Dammam', 'Jubail'],
+              },
+              {
+                tag: 'International Freight',
+                titleEn: 'International Freight',
+                titleAr: 'النقل الدولي',
+                descEn: 'A regional logistics extension connecting your Kingdom operations to all GCC countries.',
+                descAr: 'امتداد لوجستي إقليمي يربط عملياتكم في المملكة بكافة دول مجلس التعاون الخليجي.',
+                regions: ['UAE', 'Bahrain', 'Kuwait', 'Qatar', 'Oman'],
+              },
+            ].map(c => (
+              <article key={c.tag} className="rounded-2xl border border-gray-200 bg-gray-50 p-8 transition-colors hover:border-blue-200 hover:bg-white">
+                <span className="mb-4 inline-block rounded-full bg-blue-700/8 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-blue-700">
+                  {c.tag}
+                </span>
+                <h3 className="mb-3 text-xl font-bold text-gray-900">{isAr ? c.titleAr : c.titleEn}</h3>
+                <p className="mb-6 leading-relaxed text-gray-500">{isAr ? c.descAr : c.descEn}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {c.regions.map(r => (
+                    <span key={r} className="rounded-md bg-white px-2.5 py-1 text-xs font-medium text-gray-500 ring-1 ring-gray-200">
+                      {r}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── OPERATING MODELS ─────────────────────────────── */}
+      <section className="bg-gray-50 py-24 border-b border-gray-100">
+        <div className="container mx-auto px-6">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            {isAr ? 'نماذج التشغيل' : 'Operating Models'}
+          </p>
+          <h2 className="mb-12 max-w-2xl text-3xl font-bold leading-snug text-gray-900 sm:text-4xl">
+            {isAr ? 'نموذجان للتشغيل، يتكيّفان مع احتياجك.' : 'Two operating models, adapted to your needs.'}
+          </h2>
+
+          <div className="grid gap-6 sm:grid-cols-2">
+            {[
+              {
+                num: '01',
+                titleEn: 'On-Demand',
+                titleAr: 'عند الطلب',
+                descEn: 'Book and schedule shipments according to your actual operational rhythm and real-time demand. Best for variable, project-driven, or seasonal cargo flows.',
+                descAr: 'نمكّن عملاءنا من حجز وجدولة الشحنات بما يتناسب مع طبيعة عملهم واحتياجهم الفعلي.',
+                bestForEn: 'Best for: variable demand, seasonal projects, ad-hoc shipments',
+                bestForAr: 'الأنسب لـ: الطلب المتغيّر، المشاريع الموسمية، الشحنات الفورية',
+              },
+              {
+                num: '02',
+                titleEn: 'Dedicated Fleet',
+                titleAr: 'أسطول مخصص',
+                descEn: 'A model built for long-term contracts and clients with stable, predictable demand — dedicated trucks, drivers, and KPIs aligned to your operations.',
+                descAr: 'نموذج تشغيلي مصمم للمشاريع طويلة الأجل وللعملاء ذوي الطلب الثابت.',
+                bestForEn: 'Best for: long-term contracts, factory ramp-ups, dedicated routes',
+                bestForAr: 'الأنسب لـ: العقود طويلة الأجل، تشغيل المصانع، المسارات المخصصة',
+              },
+            ].map(m => (
+              <article key={m.num} className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-xl">
+                <span className="mb-4 block font-mono text-3xl font-light text-amber-500">{m.num}</span>
+                <h3 className="mb-3 text-xl font-bold text-gray-900">{isAr ? m.titleAr : m.titleEn}</h3>
+                <p className="mb-5 leading-relaxed text-gray-500">{isAr ? m.descAr : m.descEn}</p>
+                <p className="rounded-lg bg-blue-50 px-4 py-3 text-xs font-medium text-blue-700">
+                  {isAr ? m.bestForAr : m.bestForEn}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── SERVICE CARDS ─────────────────────────────────── */}
       <section className="bg-white py-24">
         <div className="container mx-auto px-6">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            {isAr ? 'باقة الخدمات' : 'Service Catalogue'}
+          </p>
+          <h2 className="mb-12 max-w-2xl text-3xl font-bold leading-snug text-gray-900 sm:text-4xl">
+            {isAr ? 'منظومة خدمات متكاملة.' : 'A complete service system.'}
+          </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map(s => (
               <div key={s.en} className="group rounded-2xl border border-gray-100 bg-gray-50 p-8 transition-all duration-200 hover:border-blue-200 hover:bg-white hover:shadow-xl">

@@ -184,6 +184,57 @@ export function AboutPage() {
         </div>
       </section>
 
+      {/* ── LEADERSHIP MESSAGES ─────────────────────────── */}
+      <section className="bg-white py-24 border-b border-gray-100">
+        <div className="container mx-auto px-6">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            {isAr ? 'رسالتنا' : 'Leadership Messages'}
+          </p>
+          <h2 className="mb-14 max-w-2xl text-3xl font-bold leading-snug text-gray-900 sm:text-4xl">
+            {isAr ? 'كلمة من القيادة.' : 'A word from leadership.'}
+          </h2>
+
+          <div className="grid gap-6 lg:grid-cols-2">
+            {[
+              {
+                titleEn: 'Chief Executive Officer',
+                titleAr: 'الرئيس التنفيذي',
+                quoteAr:
+                  'في SPCO، ندرك أن قطاع الخدمات اللوجستية هو الشريان الحيوي لقطاع الأعمال في المملكة العربية السعودية. رؤيتنا منذ اليوم الأول لم تكن مجرد تقديم سعة نقل إضافية للسوق، بل إرساء معيار جديد ومبتكر للموثوقية والانضباط المؤسسي. نحن لا نسعى لعمليات نقل عابرة، بل نبني شراكات استراتيجية طويلة الأمد مع عملائنا. من خلال الاستثمار المستمر في بنيتنا التقنية وتبني أعلى معايير الجودة العالمية والأمن السيبراني، نهدف إلى أن نكون الركيزة الأساسية التي تعتمد عليها كبرى الشركات لتحقيق أهدافها التوسعية بأمان، وشفافية، وثقة تامة.',
+                quoteEn:
+                  'At SPCO, we recognise that logistics is the lifeline of every business in Saudi Arabia. From day one, our vision was never simply to add transport capacity to the market — it was to set a new and innovative standard for reliability and operational discipline. We don\'t pursue one-off shipments; we build long-term strategic partnerships with our clients. Through continuous investment in our technical infrastructure and the adoption of the highest global quality and cybersecurity standards, we aim to be the cornerstone that the Kingdom\'s largest companies rely on to achieve their growth ambitions — safely, transparently, and with complete confidence.',
+              },
+              {
+                titleEn: 'General Manager',
+                titleAr: 'المدير العام',
+                quoteAr:
+                  'التميز التشغيلي في SPCO ليس مجرد شعار، بل هو نموذج عمل يومي نطبقه بصرامة في كل رحلة. لقد صممنا عملياتنا وإجراءاتنا لتضمن الوضوح التام والتنفيذ المنضبط؛ بدءاً من التخطيط المسبق، مروراً بالتتبع اللحظي، وصولاً إلى التوثيق الرقمي للتسليم. نحن ندرك أن التعقيد اللوجستي قد يعيق نمو الأعمال، لذا يتمثل دورنا في تحويل هذا التعقيد إلى حلول عملية مبسطة وموثوقة. فريقنا يضع سلامة الأصول والالتزام الصارم بالوقت على رأس أولوياته، لنضمن لعملائنا تجربة سلسة، خالية من المفاجآت، وتدعم كفاءة سلاسل الإمداد لديهم.',
+                quoteEn:
+                  'Operational excellence at SPCO is not a slogan — it\'s a daily working model we apply rigorously on every trip. We\'ve designed our operations and procedures to ensure complete clarity and disciplined execution: from upfront planning, through real-time tracking, to digital proof of delivery. We know that logistical complexity can hold business growth back, so our role is to convert that complexity into simple, reliable, practical solutions. Our team puts asset safety and strict on-time commitment at the top of its priorities — ensuring our clients a smooth, surprise-free experience that supports the efficiency of their supply chains.',
+              },
+            ].map(m => (
+              <article key={m.titleEn} className="rounded-2xl border border-gray-200 bg-gradient-to-br from-blue-50/40 to-white p-8 shadow-sm">
+                <svg className="mb-5 h-7 w-7 text-blue-700/30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M9 7H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2H4v2h1a4 4 0 0 0 4-4V7zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v2a2 2 0 0 1-2 2h-1v2h1a4 4 0 0 0 4-4V7z"/>
+                </svg>
+                <p className="mb-6 leading-relaxed text-gray-600 text-[15px]">
+                  {isAr ? m.quoteAr : m.quoteEn}
+                </p>
+                <div className="flex items-center gap-3 border-t border-gray-100 pt-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-700 text-white text-xs font-bold">
+                    {(isAr ? m.titleAr : m.titleEn).split(' ').map(w => w[0]).join('').slice(0, 2)}
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-gray-900">{isAr ? m.titleAr : m.titleEn}</div>
+                    <div className="text-xs text-gray-400">SPCO Logistics</div>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── STATS ────────────────────────────────────────── */}
       <section className="bg-white py-20">
         <div className="container mx-auto px-6">

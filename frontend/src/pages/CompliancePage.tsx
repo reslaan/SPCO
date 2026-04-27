@@ -83,6 +83,41 @@ export function CompliancePage() {
         </div>
       </section>
 
+      {/* ── PHILOSOPHY: KAIZEN / PDCA ────────────────────── */}
+      <section className="bg-white py-24 border-b border-gray-100">
+        <div className="container mx-auto px-6">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            {isAr ? 'فلسفتنا' : 'Our Philosophy'}
+          </p>
+          <h2 className="mb-3 max-w-3xl text-3xl font-bold leading-snug text-gray-900 sm:text-4xl">
+            {isAr ? '"الجودة ليست غاية، بل رحلة لا تتوقف."' : '"Quality is not a destination — it\'s a journey that never stops."'}
+          </h2>
+          <p className="mb-12 max-w-3xl text-base leading-relaxed text-gray-500">
+            {isAr
+              ? 'نؤمن أن التميّز التشغيلي يُبنى تدريجياً بقرارات يومية صغيرة ومقصودة. لذلك نتبنّى مبدأ Kaizen — التحسين المستمر — كثقافة مؤسسية تدفع كل فريق إلى مراجعة أدائه وتطوير عملياته بشكل دوري، استناداً إلى بيانات فعلية ومعايير عالمية معتمدة.'
+              : 'We believe operational excellence is built gradually through small, deliberate daily decisions. That\'s why we adopt the Kaizen principle — continuous improvement — as a corporate culture that drives every team to review its performance and refine its processes regularly, based on real data and certified global standards.'}
+          </p>
+
+          {/* PDCA cycle */}
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {[
+              { letter: 'P', en: 'Plan',  ar: 'تخطيط', descEn: 'Define the goal, design the procedure to the highest standards.', descAr: 'نُحدّد الهدف، ونرسم الإجراء وفق أعلى المعايير.' },
+              { letter: 'D', en: 'Do',    ar: 'تنفيذ', descEn: 'Execute with discipline; document every stage precisely.',         descAr: 'نُطبّق بانضباط، ونوثّق كل مرحلة بدقة.' },
+              { letter: 'C', en: 'Check', ar: 'قياس',  descEn: 'Evaluate outcomes with KPIs and real-world data.',                  descAr: 'نُقيّم النتائج بمؤشرات وبيانات واقعية.' },
+              { letter: 'A', en: 'Act',   ar: 'تحسين', descEn: 'Refine the procedure, then begin a more mature cycle.',             descAr: 'نُطوّر الإجراء، ونبدأ دورة جديدة أكثر نضجاً.' },
+            ].map(s => (
+              <article key={s.letter} className="rounded-2xl border border-gray-200 bg-gray-50/60 p-6 transition-colors hover:bg-white hover:border-blue-200">
+                <div className="mb-3 flex items-baseline gap-2">
+                  <span className="font-mono text-3xl font-bold text-blue-700">{s.letter}</span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-gray-400">{isAr ? s.ar : s.en}</span>
+                </div>
+                <p className="text-sm leading-relaxed text-gray-500">{isAr ? s.descAr : s.descEn}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── CERTIFICATIONS ───────────────────────────────── */}
       <section className="bg-white py-24">
         <div className="container mx-auto px-6">
@@ -143,6 +178,82 @@ export function CompliancePage() {
                 </li>
               ))}
             </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* ── GOVERNANCE POLICIES ──────────────────────────── */}
+      <section className="bg-white py-24 border-t border-gray-100">
+        <div className="container mx-auto px-6">
+          <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            {isAr ? 'السياسات' : 'Policies'}
+          </p>
+          <h2 className="mb-12 max-w-2xl text-3xl font-bold leading-snug text-gray-900 sm:text-4xl">
+            {isAr ? 'إطار الحوكمة المعتمد.' : 'Our certified governance framework.'}
+          </h2>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              {
+                abbr: 'HSE',
+                nameEn: 'Health, Safety & Environment',
+                nameAr: 'سياسة الصحة والسلامة والبيئة',
+                classEn: 'Public',
+                classAr: 'عامة',
+                descEn: 'Governs personnel safety, cargo handling, environmental protection, and incident response across all operations.',
+                descAr: 'تحكم سلامة العاملين، مناولة البضائع، حماية البيئة، والاستجابة للحوادث في جميع العمليات.',
+              },
+              {
+                abbr: 'CoCE',
+                nameEn: 'Code of Conduct & Ethics',
+                nameAr: 'مدونة قواعد السلوك والأخلاق المهنية',
+                classEn: 'Public',
+                classAr: 'عامة',
+                descEn: 'Defines our standards for professional conduct, integrity, and ethical decision-making with clients and partners.',
+                descAr: 'تحدد معاييرنا للسلوك المهني والنزاهة واتخاذ القرارات الأخلاقية مع العملاء والشركاء.',
+              },
+              {
+                abbr: 'AUP',
+                nameEn: 'Acceptable Use Policy',
+                nameAr: 'سياسة الاستخدام المقبول',
+                classEn: 'Internal',
+                classAr: 'داخلية',
+                descEn: 'Sets boundaries for the use of company assets, IT systems, and digital communications by all employees.',
+                descAr: 'تضع حدود استخدام أصول الشركة وأنظمة تقنية المعلومات والاتصالات الرقمية لجميع الموظفين.',
+              },
+              {
+                abbr: 'PDCP',
+                nameEn: 'Privacy & Data Confidentiality Policy',
+                nameAr: 'سياسة الخصوصية وسرية البيانات',
+                classEn: 'Internal',
+                classAr: 'داخلية',
+                descEn: 'Governs the handling, storage, and protection of client and operational data — aligned with national regulation.',
+                descAr: 'تحكم تداول وتخزين وحماية بيانات العملاء والتشغيل — متوافقة مع الأنظمة الوطنية.',
+              },
+            ].map(p => (
+              <article key={p.abbr} className="group rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:border-blue-200 hover:shadow-md">
+                <div className="mb-4 flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-700 text-white font-mono text-xs font-bold">
+                      {p.abbr}
+                    </div>
+                    <span
+                      className={
+                        p.classEn === 'Public'
+                          ? 'inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-100'
+                          : 'inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-100'
+                      }
+                    >
+                      <span className={p.classEn === 'Public' ? 'h-1.5 w-1.5 rounded-full bg-emerald-500' : 'h-1.5 w-1.5 rounded-full bg-amber-500'} />
+                      {isAr ? p.classAr : p.classEn}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-gray-300">v1.0</span>
+                </div>
+                <h3 className="mb-2 text-base font-bold text-gray-900">{isAr ? p.nameAr : p.nameEn}</h3>
+                <p className="text-sm leading-relaxed text-gray-500">{isAr ? p.descAr : p.descEn}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

@@ -57,10 +57,17 @@ export function ContactPage() {
                   {[
                     {
                       icon: MapPin,
-                      labelEn: 'Location',
-                      labelAr: 'الموقع',
-                      valueEn: 'Yanbu Al Sinaiyah, Kingdom of Saudi Arabia',
-                      valueAr: 'ينبع الصناعية، المملكة العربية السعودية',
+                      labelEn: 'Headquarters',
+                      labelAr: 'المقر الرئيسي',
+                      valueEn: 'Al-Mihan District, Building 6518\nKing Faisal Street, Yanbu Al Sinaiyah 46457\nMadinah Province, Saudi Arabia',
+                      valueAr: 'حي المهن، مبنى رقم 6518\nشارع الملك فيصل، ينبع الصناعية 46457\nالمدينة المنورة، المملكة العربية السعودية',
+                    },
+                    {
+                      icon: MapPin,
+                      labelEn: 'P.O. Box',
+                      labelAr: 'صندوق البريد',
+                      valueEn: 'P.O. Box 30019, Yanbu 41912',
+                      valueAr: 'ص.ب 30019، ينبع 41912',
                     },
                     {
                       icon: Mail,
@@ -88,7 +95,7 @@ export function ContactPage() {
                         </div>
                         {c.href
                           ? <a href={c.href} className="font-medium text-blue-700 hover:underline">{isAr ? c.valueAr : c.valueEn}</a>
-                          : <div className="font-medium text-gray-700">{isAr ? c.valueAr : c.valueEn}</div>}
+                          : <div className="whitespace-pre-line font-medium leading-relaxed text-gray-700">{isAr ? c.valueAr : c.valueEn}</div>}
                       </div>
                     </div>
                   ))}
@@ -238,6 +245,96 @@ export function ContactPage() {
                 )}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── MAP ──────────────────────────────────────────── */}
+      <section className="bg-white py-20 border-y border-gray-100">
+        <div className="container mx-auto px-6">
+          <div className="mb-8">
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+              {isAr ? 'موقعنا' : 'Find Us'}
+            </p>
+            <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+              {isAr ? 'في قلب ينبع الصناعية.' : 'In the heart of Yanbu Al Sinaiyah.'}
+            </h2>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm">
+            <iframe
+              title={isAr ? 'موقع سبكو على الخريطة' : 'SPCO location on Google Maps'}
+              src="https://www.google.com/maps?q=Yanbu+Al+Sinaiyah+King+Faisal+Street&hl=en&z=13&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-[420px] w-full"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* ── QUICK LINKS ──────────────────────────────────── */}
+      <section className="bg-gray-50 py-24">
+        <div className="container mx-auto px-6">
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-blue-700">
+            {isAr ? 'قنوات أخرى' : 'Other Channels'}
+          </p>
+          <h2 className="mb-12 max-w-2xl text-3xl font-bold leading-snug text-gray-900 sm:text-4xl">
+            {isAr ? 'هل تبحث عن شيء محدد؟' : 'Looking for something specific?'}
+          </h2>
+
+          <div className="grid gap-5 sm:grid-cols-3">
+            {[
+              {
+                num: '01',
+                tag: 'Quote',
+                titleEn: 'Request a Quote',
+                titleAr: 'طلب عرض سعر',
+                descEn: 'Get a quote tailored to your logistics needs through our detailed form.',
+                descAr: 'احصل على عرض سعر مخصص لاحتياجاتك اللوجستية عبر نموذجنا التفصيلي.',
+                ctaEn: 'Request now',
+                ctaAr: 'اطلب الآن',
+              },
+              {
+                num: '02',
+                tag: 'Supplier',
+                titleEn: 'Supplier Registration',
+                titleAr: 'تسجيل مورد',
+                descEn: 'Join our certified supplier network and become part of our operations.',
+                descAr: 'انضم إلى شبكة موردينا المعتمدين وكن جزءاً من منظومة عملنا.',
+                ctaEn: 'Register now',
+                ctaAr: 'سجّل الآن',
+              },
+              {
+                num: '03',
+                tag: 'Careers',
+                titleEn: 'Join Our Team',
+                titleAr: 'انضم لفريقنا',
+                descEn: 'We\'re always looking for talent — browse open positions and join the SPCO family.',
+                descAr: 'نبحث دائماً عن الكفاءات — تصفّح الفرص المتاحة وانضم إلى عائلة سبكو.',
+                ctaEn: 'Browse openings',
+                ctaAr: 'تصفّح الفرص',
+              },
+            ].map(q => (
+              <article
+                key={q.num}
+                className="group flex flex-col rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition-all hover:border-blue-200 hover:shadow-xl"
+              >
+                <div className="mb-4 flex items-baseline justify-between">
+                  <span className="font-mono text-3xl font-light text-amber-500">{q.num}</span>
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-widest text-gray-300">/ {q.tag}</span>
+                </div>
+                <h3 className="mb-2 text-lg font-bold text-gray-900">{isAr ? q.titleAr : q.titleEn}</h3>
+                <p className="mb-6 flex-1 text-sm leading-relaxed text-gray-500">{isAr ? q.descAr : q.descEn}</p>
+                <a
+                  href="#"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 transition-all group-hover:gap-2.5"
+                >
+                  {isAr ? q.ctaAr : q.ctaEn}
+                  <span className="transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5">→</span>
+                </a>
+              </article>
+            ))}
           </div>
         </div>
       </section>
