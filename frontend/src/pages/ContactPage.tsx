@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react'
+import { Mail, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react'
 import { useLang } from '@/hooks/useLang'
 import { Button } from '@/components/ui'
 
